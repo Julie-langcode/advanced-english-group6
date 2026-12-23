@@ -4,7 +4,7 @@
 (function(){
 "use strict";
 const CFG=window.SITE_CONFIG||{},STORE="ae6:final:m2",LESSON="Final Exam · Module 2";
-const ACCESS_SHA="e4691fd6e7d6e35e3b540431167011395b9a1a3f499673c1fce17a08d05efd68";
+const ACCESS_SHA="158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab";
 const app=document.getElementById("exam-app");
 const sections=[{id:"listening",name:"Listening",n:10,points:20,time:12},{id:"reading",name:"Reading",n:10,points:20,time:20},{id:"vocab",name:"Vocabulary",n:15,points:30,time:18},{id:"grammar",name:"Grammar",n:15,points:30,time:22}];
 const HEADINGS=[["I","The limitations of technological evidence"],["II","Combining scientific knowledge with cooperation"],["III","The financial costs of scientific equipment"],["IV","The limitations of traditional conservation strategies"],["V","Involving communities in data collection"],["VI","Wildlife movement beyond protected areas"],["VII","The growing popularity of wildlife tourism"],["VIII","Conflicting perspectives and communication barriers"]];
@@ -111,7 +111,7 @@ document.getElementById("bottom-submit").onclick=()=>confirmSubmit(false);
 progress();clearInterval(clock);clock=setInterval(tick,1000);tick();window.scrollTo(0,0);}
 function confirmSubmit(auto){const left=50-progress();if(!auto&&!confirm("Submit your exam now? "+(left?left+" questions are unanswered. ":"")+"You cannot make changes afterwards."))return;submit(auto)}
 let busy=false;
-function buildReport(auto){const out=["FINAL EXAM MODULE 2","META_TIME::"+Math.min(80,Math.max(0,Math.round((Date.now()-S.startedAt)/60000))),"META_TABS::"+(S.tabSwitches||0),"META_AUTO::"+(auto?"yes":"no")];
+function buildReport(auto){const out=["FINAL EXAM MODULE 2","META_TIME::"+Math.min(80,Math.max(0,Math.round((Date.now()-S.startedAt)/60000))),"META_STARTED_UTC::"+new Date(S.startedAt).toISOString(),"META_SUBMITTED_UTC::"+new Date().toISOString(),"META_DURATION_SEC::"+Math.min(4800,Math.max(0,Math.floor((Date.now()-S.startedAt)/1000))),"META_TABS::"+(S.tabSwitches||0),"META_AUTO::"+(auto?"yes":"no")];
 for(const it of q){const id="Q"+String(it.n).padStart(2,"0");let v=String(S.answers[id]||"").replace(/[\r\n\t]/g," ").replace(/\s+/g," ").trim().slice(0,150);out.push(id+"::"+v)}return out.join("\n");}
 function send(report){if(!CFG.sheetEndpoint)return Promise.reject(Error("The teacher has not configured the results endpoint."));
 return fetch(CFG.sheetEndpoint,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({kind:"submission",group:CFG.group||"Group 6",lesson:LESSON,student:S.name,score:"",total:"",answers:report,sentAt:new Date().toISOString()})});}
